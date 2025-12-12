@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Tracker</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='flight.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>AeroSense</h1>
+        <nav>
+            <span id="user-info" style="color: #fff; display: none;"></span>
+            <button id="login-btn"
+                style="margin-left: 10px; padding: 8px 16px; cursor: pointer; background: #2196F3; color: white; border: none; border-radius: 4px;">Login</button>
+        </nav>
+    </header>
+
+    <div id="controls-bar">
+        <label><input type="checkbox" id="show-airports" checked> Show Airports</label>
+
+        <label>
+            Airline:
+            <select id="airline-filter">
+                <option value="ALL">All Airlines</option>
+            </select>
+        </label>
+
+        <button id="filter-by-airline">Filter Airports</button>
+
+        <button id="launch-map">Load Map</button>
+        <button id="dark-mode-toggle">Dark Mode</button>
+
+        <select id="airport-select" style="padding: 5px; min-width: 150px;">
+            <option value="">Select Airport...</option>
+        </select>
+
+        <button id="load-selected-airport">Load Selected Airport</button>
+    </div>
+
+    <div id="map-container">
+        <div id="map"></div>
+        <div id="flight-info">
+            <h2>Airport / Flight Details</h2>
+            <p>Click an airport marker to see active flights.</p>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+
+            <div class="auth-container">
+                <!-- Login Tab -->
+                <div id="login-tab" class="auth-tab active">
+                    <h2>Login</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <div id="login-error" class="error-message"></div>
+                        <div id="login-success" class="success-message"></div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Register here</a></p>
+                </div>
+
+                <!-- Register Tab -->
+                <div id="register-tab" class="auth-tab">
+                    <h2>Register</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-username">Username</label>
+                            <input type="text" id="register-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirm Password</label>
+                            <input type="password" id="register-confirm-password" name="confirm-password" required>
+                        </div>
+                        <div id="register-error" class="error-message"></div>
+                        <div id="register-success" class="success-message"></div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='flighttracker.js') }}"></script>
+
+</body>
+
+</html>
